@@ -161,12 +161,23 @@
         <div class="maker-grid">
           <!-- 左側: コントロールフォーム -->
           <div class="maker-form-card">
-            <div class="maker-form-top">
-              <h3>🎬 脚本をでっちあげる</h3>
-              <button id="random-maker-btn" class="btn btn-sm btn-yellow" type="button">
-                🎲 ランダム生成
+            <div class="maker-mode-tabs" role="tablist" aria-label="登録モード切り替え">
+              <button id="mode-tab-fantasy" class="maker-mode-tab active" type="button" data-mode="fantasy">
+                🎲 妄想映画を作る
+              </button>
+              <button id="mode-tab-real" class="maker-mode-tab" type="button" data-mode="real">
+                🎬 実在B級映画を登録
               </button>
             </div>
+
+            <!-- モード1: 妄想映画メーカー -->
+            <div id="fantasy-form-panel">
+              <div class="maker-form-top">
+                <h3>🎬 脚本をでっちあげる</h3>
+                <button id="random-maker-btn" class="btn btn-sm btn-yellow" type="button">
+                  🎲 ランダム生成
+                </button>
+              </div>
 
             <div class="form-row">
               <label for="maker-stage">1. 冒険の舞台</label>
@@ -223,11 +234,109 @@
               </div>
             </div>
 
-            <div class="maker-submit-area">
-              <button id="stock-shelf-btn" class="btn btn-primary btn-lg btn-full" type="button">
-                📼 この店のVHS棚に入荷する！
-              </button>
-              <p id="stock-feedback" class="stock-feedback" role="status" aria-live="polite"></p>
+              <div class="maker-submit-area">
+                <button id="stock-shelf-btn" class="btn btn-primary btn-lg btn-full" type="button">
+                  📼 この店のVHS棚に入荷する！
+                </button>
+                <p id="stock-feedback" class="stock-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- モード2: 実在B級映画登録フォーム -->
+            <div id="real-form-panel" class="hidden">
+              <div class="maker-form-top">
+                <h3>🎬 実在B級映画を棚に登録</h3>
+              </div>
+
+              <div class="form-row">
+                <label for="real-title">1. 邦題 <span class="req-badge">必須</span></label>
+                <input id="real-title" type="text" maxlength="40" placeholder="例：ザ・グリード" />
+              </div>
+
+              <div class="form-row-split">
+                <div class="form-row">
+                  <label for="real-en-title">2. 原題（任意）</label>
+                  <input id="real-en-title" type="text" maxlength="40" placeholder="例：DEEP RISING" />
+                </div>
+                <div class="form-row">
+                  <label for="real-year">3. 公開年（任意）</label>
+                  <input id="real-year" type="number" min="1920" max="2030" value="1998" />
+                </div>
+              </div>
+
+              <div class="form-row-split">
+                <div class="form-row">
+                  <label for="real-director">4. 監督名（任意）</label>
+                  <input id="real-director" type="text" maxlength="30" placeholder="例：スティーヴン・ソマーズ" />
+                </div>
+                <div class="form-row">
+                  <label for="real-mood">5. ジャンル気分</label>
+                  <select id="real-mood">
+                    <option value="monster">謎の巨大生物</option>
+                    <option value="explosion">とにかく大爆発</option>
+                    <option value="nonsense">設定が意味不明</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-split">
+                <div class="form-row">
+                  <label for="real-stage">6. ポスター背景（舞台）</label>
+                  <select id="real-stage">
+                    <option value="ocean">深海・海</option>
+                    <option value="jungle">ジャングル・秘境</option>
+                    <option value="space">宇宙</option>
+                    <option value="underground">地底・遺跡</option>
+                    <option value="desert">砂漠・荒野</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="real-threat">7. ポスターアイコン</label>
+                  <select id="real-threat">
+                    <option value="shark">サメ・海獣</option>
+                    <option value="crab">巨大甲殻類・虫</option>
+                    <option value="dino">恐竜・モンスター</option>
+                    <option value="robot">メカ・ロボ</option>
+                    <option value="slime">宇宙生物・スライム</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="real-catchcopy">8. キャッチコピー / おすすめ一言</label>
+                <input id="real-catchcopy" type="text" maxlength="50" placeholder="例：豪華客船を襲う謎の触手モンスター！" />
+              </div>
+
+              <div class="form-row">
+                <label for="real-synopsis">9. あらすじ・見どころ</label>
+                <textarea id="real-synopsis" rows="3" maxlength="200" placeholder="例：ハイジャック犯が乗り込んだ豪華客船で、謎の巨大生物が乗客を丸呑みにしていく痛快パニック！"></textarea>
+              </div>
+
+              <div class="real-sliders-grid">
+                <div class="slider-row">
+                  <label for="real-stat-adventure">冒険指数: <span id="val-adventure">85</span>%</label>
+                  <input id="real-stat-adventure" type="range" min="0" max="100" value="85" />
+                </div>
+                <div class="slider-row">
+                  <label for="real-stat-nonsense">ツッコミ度: <span id="val-nonsense">75</span>%</label>
+                  <input id="real-stat-nonsense" type="range" min="0" max="100" value="75" />
+                </div>
+                <div class="slider-row">
+                  <label for="real-stat-explosion">爆発率: <span id="val-explosion">80</span>%</label>
+                  <input id="real-stat-explosion" type="range" min="0" max="100" value="80" />
+                </div>
+                <div class="slider-row">
+                  <label for="real-stat-cheap">チープ感: <span id="val-cheap">65</span>%</label>
+                  <input id="real-stat-cheap" type="range" min="0" max="100" value="65" />
+                </div>
+              </div>
+
+              <div class="maker-submit-area">
+                <button id="stock-real-btn" class="btn btn-accent btn-lg btn-full" type="button">
+                  🎬 実在B級映画としてVHS棚に登録する！
+                </button>
+                <p id="real-feedback" class="stock-feedback" role="status" aria-live="polite"></p>
+              </div>
             </div>
           </div>
 
@@ -259,7 +368,7 @@
             <button class="filter-tab" data-filter="jungle" type="button">🌴 秘境・ジャングル</button>
             <button class="filter-tab" data-filter="space" type="button">🚀 宇宙パニック</button>
             <button class="filter-tab" data-filter="ocean" type="button">🌊 深海・地底</button>
-            <button class="filter-tab" data-filter="custom" type="button">📼 自作VHS (<span id="count-custom">0</span>)</button>
+            <button class="filter-tab" data-filter="custom" type="button">📼 あなたが追加 (<span id="count-custom">0</span>)</button>
           </div>
         </div>
 

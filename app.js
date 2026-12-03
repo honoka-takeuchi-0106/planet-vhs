@@ -534,7 +534,13 @@
     }, 85);
   });
 
-  // --- セクション2: ポスターメーカー ---
+  // --- セクション2: ポスターメーカー & 実在B級映画登録 ---
+  let makerMode = 'fantasy';
+  const modeTabFantasy = document.getElementById('mode-tab-fantasy');
+  const modeTabReal = document.getElementById('mode-tab-real');
+  const fantasyFormPanel = document.getElementById('fantasy-form-panel');
+  const realFormPanel = document.getElementById('real-form-panel');
+
   const makerStageEl = document.getElementById('maker-stage');
   const makerThreatEl = document.getElementById('maker-threat');
   const makerHeroEl = document.getElementById('maker-hero');
@@ -545,6 +551,77 @@
   const randomMakerBtn = document.getElementById('random-maker-btn');
   const stockShelfBtn = document.getElementById('stock-shelf-btn');
   const stockFeedbackEl = document.getElementById('stock-feedback');
+
+  // 実在映画登録フォーム要素
+  const realTitleEl = document.getElementById('real-title');
+  const realEnTitleEl = document.getElementById('real-en-title');
+  const realYearEl = document.getElementById('real-year');
+  const realDirectorEl = document.getElementById('real-director');
+  const realMoodEl = document.getElementById('real-mood');
+  const realStageEl = document.getElementById('real-stage');
+  const realThreatEl = document.getElementById('real-threat');
+  const realCatchcopyEl = document.getElementById('real-catchcopy');
+  const realSynopsisEl = document.getElementById('real-synopsis');
+  const realStatAdvEl = document.getElementById('real-stat-adventure');
+  const realStatNonEl = document.getElementById('real-stat-nonsense');
+  const realStatExpEl = document.getElementById('real-stat-explosion');
+  const realStatChpEl = document.getElementById('real-stat-cheap');
+  const valAdvEl = document.getElementById('val-adventure');
+  const valNonEl = document.getElementById('val-nonsense');
+  const valExpEl = document.getElementById('val-explosion');
+  const valChpEl = document.getElementById('val-cheap');
+  const stockRealBtn = document.getElementById('stock-real-btn');
+  const realFeedbackEl = document.getElementById('real-feedback');
+
+  function switchMakerMode(mode) {
+    makerMode = mode;
+    const isFantasy = mode === 'fantasy';
+    modeTabFantasy.classList.toggle('active', isFantasy);
+    modeTabReal.classList.toggle('active', !isFantasy);
+    fantasyFormPanel.classList.toggle('hidden', !isFantasy);
+    realFormPanel.classList.toggle('hidden', isFantasy);
+    SoundFX.beep(520, 0.05);
+    renderMakerPreview();
+  }
+
+  modeTabFantasy.addEventListener('click', () => switchMakerMode('fantasy'));
+  modeTabReal.addEventListener('click', () => switchMakerMode('real'));
+
+  function buildRealMovieFromForm(isPreview = false) {
+    const rawTitle = realTitleEl.value.trim();
+    const title = rawTitle || (isPreview ? 'ザ・グリード（入力プレビュー）' : '');
+    const enTitle = realEnTitleEl.value.trim() || 'REAL B-MOVIE ARCHIVE';
+    const yearNum = parseInt(realYearEl.value, 10);
+    const year = Number.isFinite(yearNum) ? yearNum : null;
+    const director = realDirectorEl.value.trim() || '監督未登録';
+    const catchcopy = realCatchcopyEl.value.trim() || '深夜に観るとクセになる愛すべきB級映画！';
+    const synopsis =
+      realSynopsisEl.value.trim() ||
+      'ユーザーによってVHS棚に登録された実在のB級冒険映画です。';
+
+    return {
+      id: 'real-user-' + Date.now(),
+      title,
+      enTitle,
+      year: year || '----',
+      real: true,
+      stage: realStageEl.value,
+      threat: realThreatEl.value,
+      mood: realMoodEl.value,
+      catchcopy,
+      synopsis,
+      budget: year ? `実在映画 (${year})` : '実在B級映画',
+      director,
+      critic: `「${catchcopy}」— ユーザー推薦コメント`,
+      stats: {
+        adventure: Number(realStatAdvEl.value),
+        nonsense: Number(realStatNonEl.value),
+        explosion: Number(realStatExpEl.value),
+        cheap: Number(realStatChpEl.value)
+      },
+      custom: true
+    };
+  }
 
   function buildMovieFromMaker() {
     const stageKey = makerStageEl.value;
@@ -588,11 +665,17 @@
   }
 
   function renderMakerPreview() {
-    const draft = buildMovieFromMaker();
+    const draft =
+      makerMode === 'real' ? buildRealMovieFromForm(true) : buildMovieFromMaker();
+    const topRightLabel =
+      makerMode === 'real'
+        ? `REAL B-MOVIE / ${draft.year}`
+        : 'PG-99 / COLOR';
+
     posterPreviewEl.innerHTML = `
       <div class="poster-top-bar">
         <span>PLANET VHS PRESENTS</span>
-        <span>PG-99 / COLOR</span>
+        <span>${escapeHtml(topRightLabel)}</span>
       </div>
       <div class="poster-catch-banner">${escapeHtml(draft.catchcopy)}</div>
       <div class="poster-art-box">
@@ -601,7 +684,7 @@
       <h3 class="poster-title-main">${escapeHtml(draft.title)}</h3>
       <div class="poster-credits">
         <span>監督: ${escapeHtml(draft.director)}</span>
-        <span>制作費: ${escapeHtml(draft.budget)}</span>
+        <span>${makerMode === 'real' ? escapeHtml(draft.budget) : `制作費: ${escapeHtml(draft.budget)}`}</span>
       </div>
       <div class="poster-critic">${escapeHtml(draft.critic)}</div>
     `;
@@ -613,8 +696,54 @@
     makerHeroEl,
     makerTwistEl,
     makerCustomTitleEl,
-    makerDirectorEl
+    makerDirectorEl,
+    realTitleEl,
+    realEnTitleEl,
+    realYearEl,
+    realDirectorEl,
+    realMoodEl,
+    realStageEl,
+    realThreatEl,
+    realCatchcopyEl,
+    realSynopsisEl
   ].forEach((el) => el.addEventListener('input', renderMakerPreview));
+
+  [
+    [realStatAdvEl, valAdvEl],
+    [realStatNonEl, valNonEl],
+    [realStatExpEl, valExpEl],
+    [realStatChpEl, valChpEl]
+  ].forEach(([rangeEl, valEl]) => {
+    rangeEl.addEventListener('input', () => {
+      valEl.textContent = rangeEl.value;
+      renderMakerPreview();
+    });
+  });
+
+  stockRealBtn.addEventListener('click', () => {
+    const newMovie = buildRealMovieFromForm(false);
+    if (!newMovie.title) {
+      realFeedbackEl.style.color = 'var(--neon-red)';
+      realFeedbackEl.textContent = '⚠ 邦題を入力してください！';
+      realTitleEl.focus();
+      SoundFX.beep(220, 0.1);
+      return;
+    }
+    customMovies.unshift(newMovie);
+    saveCustomMovies();
+    SoundFX.stamp();
+    renderCatalog();
+    realFeedbackEl.style.color = 'var(--neon-green)';
+    realFeedbackEl.textContent = `✅ 実在映画「${newMovie.title}」をVHS棚に登録しました！`;
+    realTitleEl.value = '';
+    realEnTitleEl.value = '';
+    realCatchcopyEl.value = '';
+    realSynopsisEl.value = '';
+    renderMakerPreview();
+    setTimeout(() => {
+      realFeedbackEl.textContent = '';
+    }, 4500);
+  });
 
   randomMakerBtn.addEventListener('click', () => {
     const pickRandom = (selectEl) => {

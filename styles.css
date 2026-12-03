@@ -516,7 +516,8 @@ body.vhs-active .vhs-overlay {
 
 .control-group select,
 .maker-form-card select,
-.maker-form-card input {
+.maker-form-card input,
+.maker-form-card textarea {
   width: 100%;
   background: #110f16;
   color: var(--text-main);
@@ -527,9 +528,15 @@ body.vhs-active .vhs-overlay {
   border-radius: 4px;
 }
 
+.maker-form-card textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
 .control-group select:focus,
 .maker-form-card select:focus,
-.maker-form-card input:focus {
+.maker-form-card input:focus,
+.maker-form-card textarea:focus {
   outline: none;
   border-color: var(--neon-cyan);
 }
@@ -671,6 +678,70 @@ body.vhs-active .vhs-overlay {
   border: var(--border-hard);
   box-shadow: var(--shadow-hard);
   padding: 24px;
+}
+
+.maker-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.maker-mode-tab {
+  background: #110f16;
+  color: var(--text-muted);
+  border: 2px solid #4b425c;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+
+.maker-mode-tab:hover {
+  border-color: var(--neon-cyan);
+  color: var(--text-main);
+}
+
+.maker-mode-tab.active {
+  background: var(--neon-yellow);
+  color: #111;
+  border-color: #000;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.req-badge {
+  display: inline-block;
+  background: var(--neon-red);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 4px;
+}
+
+.real-sliders-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin-top: 8px;
+}
+
+.slider-row label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.slider-row input[type="range"] {
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--neon-cyan);
 }
 
 .maker-form-top {
