@@ -78,8 +78,110 @@
     }
   };
 
-  // --- 初期収録B級冒険映画データ ---
+  // --- 初期収録B級冒険映画データ（実在作品＋店主の妄想作） ---
   const DEFAULT_MOVIES = [
+    {
+      id: 'real-01',
+      title: 'トレマーズ',
+      enTitle: 'TREMORS',
+      year: 1990,
+      real: true,
+      stage: 'desert',
+      threat: 'dino',
+      mood: 'monster',
+      catchcopy: '地面を歩いたら即アウト！砂漠の地下モンスターと戦う痛快作！',
+      synopsis: 'ネバダの田舎町パーフェクションの地下から、音に反応して襲いかかる巨大生物グラボイズが出現！便利屋コンビと武器マニア夫婦が知恵と爆薬で立ち向かうB級モンスター冒険映画の金字塔。',
+      budget: '実在名作 (1990)',
+      director: 'ロン・アンダーウッド',
+      critic: '「テンポ・キャラ・アイデアすべてが完璧なB級エンタメの教科書」',
+      stats: { adventure: 96, nonsense: 70, explosion: 88, cheap: 55 },
+      custom: false
+    },
+    {
+      id: 'real-02',
+      title: 'シャークネード',
+      enTitle: 'SHARKNADO',
+      year: 2013,
+      real: true,
+      stage: 'ocean',
+      threat: 'shark',
+      mood: 'nonsense',
+      catchcopy: '竜巻がサメを運んでくる！チェーンソーで迎え撃て！',
+      synopsis: 'ロサンゼルスに超巨大ハリケーンが上陸し、大量の人食いザメを巻き込んだ「シャークネード」が発生！空から降ってくるサメに対し、元サーファーのバーテンダーがチェーンソー片手に突撃する。',
+      budget: '実在カルト (2013)',
+      director: 'アンソニー・C・フェランテ',
+      critic: '「考えるな、感じろ。サメと竜巻を混ぜた時点で勝利確定」',
+      stats: { adventure: 85, nonsense: 100, explosion: 84, cheap: 92 },
+      custom: false
+    },
+    {
+      id: 'real-03',
+      title: 'ゴースト・ハンターズ',
+      enTitle: 'BIG TROUBLE IN LITTLE CHINA',
+      year: 1986,
+      real: true,
+      stage: 'underground',
+      threat: 'robot',
+      mood: 'explosion',
+      catchcopy: '陽気なトラック野郎がチャイナタウンの地下魔宮で大暴れ！',
+      synopsis: 'お調子者のトラック運転手ジャックが、親友の婚約者を救うためサンフランシスコ地下に広がる妖魔とカンフーの世界へ！主人公より相棒の方が強いという斬新なB級冒険アクション。',
+      budget: '実在カルト (1986)',
+      director: 'ジョン・カーペンター',
+      critic: '「ネオンと妖術とマシンガンが飛び交う最高の80年代アドベンチャー」',
+      stats: { adventure: 98, nonsense: 82, explosion: 90, cheap: 48 },
+      custom: false
+    },
+    {
+      id: 'real-04',
+      title: 'アタック・オブ・ザ・キラー・トマト',
+      enTitle: 'ATTACK OF THE KILLER TOMATOES!',
+      year: 1978,
+      real: true,
+      stage: 'jungle',
+      threat: 'slime',
+      mood: 'nonsense',
+      catchcopy: '人類の新たな敵は……サラダの定番「トマト」だった！',
+      synopsis: '突然変異で巨大化・凶暴化したトマトたちが街を転がり回り人々を襲う！政府の特殊部隊と変装の名人がトマト軍団に挑む、脱力系低予算カルトコメディの伝説。',
+      budget: '実在カルト (1978)',
+      director: 'ジョン・デ・ベロ',
+      critic: '「ヘリコプターが本当に墜落したハプニングすら本編に使う豪快さ」',
+      stats: { adventure: 68, nonsense: 99, explosion: 62, cheap: 98 },
+      custom: false
+    },
+    {
+      id: 'real-05',
+      title: 'スパイダー・パニック！',
+      enTitle: 'EIGHT LEGGED FREAKS',
+      year: 2002,
+      real: true,
+      stage: 'desert',
+      threat: 'crab',
+      mood: 'monster',
+      catchcopy: '8本足の巨大グモ軍団が田舎町を占拠！バイクで逃げ切れ！',
+      synopsis: '産業廃棄物の流出によってトラック並みに巨大化した無数のクモが町を襲撃！保安官やバイク乗りたちがショッピングモールに立てこもり、大爆破バトルを繰り広げる痛快モンスター映画。',
+      budget: '実在名作 (2002)',
+      director: 'エロリー・エルカイェム',
+      critic: '「50年代怪獣映画への愛と悪ノリが詰まった爽快パニック作」',
+      stats: { adventure: 90, nonsense: 78, explosion: 89, cheap: 60 },
+      custom: false
+    },
+    {
+      id: 'real-06',
+      title: 'ピラニア3D',
+      enTitle: 'PIRANHA 3D',
+      year: 2010,
+      real: true,
+      stage: 'ocean',
+      threat: 'shark',
+      mood: 'explosion',
+      catchcopy: '地底湖の封印が解け、太古の殺人ピラニアがビーチを襲う！',
+      synopsis: '湖底の地震で開いた裂け目から、200万年前に絶滅したはずの凶暴な古代ピラニアが大発生！春休みでにぎわうリゾート地が一瞬でサバイバル戦場へと変わる。',
+      budget: '実在カルト (2010)',
+      director: 'アレクサンドル・アジャ',
+      critic: '「B級パニックの王道と潔すぎるサービス精神が炸裂」',
+      stats: { adventure: 84, nonsense: 80, explosion: 85, cheap: 64 },
+      custom: false
+    },
     {
       id: 'b-01',
       title: 'アマゾン奥地のメカ・ザリガニ',
@@ -363,7 +465,7 @@
       <div>
         <div class="result-meta-badges">
           <span class="stamp stamp-red">BUDGET: ${escapeHtml(movie.budget)}</span>
-          <span class="stamp stamp-yellow">${movie.custom ? '🎬 あなたの新作' : '📼 店主厳選'}</span>
+          <span class="stamp stamp-yellow">${movie.custom ? '📼 あなたの新作' : movie.real ? `🎬 実在B級映画 (${movie.year}年)` : '🧪 店主の妄想作'}</span>
         </div>
         <h3 class="result-title">${escapeHtml(movie.title)}</h3>
         <p class="result-catch">「${escapeHtml(movie.catchcopy)}」</p>
@@ -543,11 +645,13 @@
   // --- セクション3: カタログ棚 ---
   const vhsGridEl = document.getElementById('vhs-grid');
   const countAllEl = document.getElementById('count-all');
+  const countRealEl = document.getElementById('count-real');
   const countCustomEl = document.getElementById('count-custom');
   const filterTabs = document.querySelectorAll('.filter-tab');
 
   function matchesFilter(movie, filter) {
     if (filter === 'all') return true;
+    if (filter === 'real') return Boolean(movie.real);
     if (filter === 'custom') return movie.custom;
     if (filter === 'jungle') return movie.stage === 'jungle' || movie.stage === 'desert';
     if (filter === 'ocean') return movie.stage === 'ocean' || movie.stage === 'underground';
@@ -557,6 +661,7 @@
   function renderCatalog() {
     const all = getAllMovies();
     countAllEl.textContent = all.length;
+    countRealEl.textContent = all.filter((m) => m.real).length;
     countCustomEl.textContent = customMovies.length;
 
     const filtered = all.filter((m) => matchesFilter(m, activeFilter));
@@ -576,6 +681,7 @@
       <article class="vhs-card" data-open-id="${escapeHtml(m.id)}" tabindex="0" role="button" aria-label="${escapeHtml(m.title)}の詳細を見る">
         <div class="vhs-card-art">
           ${generatePosterSVG(m.stage, m.threat)}
+          ${m.real ? `<span class="vhs-badge-real">実在 ${m.year}</span>` : ''}
           ${m.custom ? '<span class="vhs-badge-custom">自作VHS</span>' : ''}
         </div>
         <h3 class="vhs-card-title">${escapeHtml(m.title)}</h3>
@@ -622,6 +728,7 @@
         <div>
           <div class="result-meta-badges">
             <span class="stamp stamp-red">${escapeHtml(movie.enTitle)}</span>
+            ${movie.real ? `<span class="stamp stamp-yellow">🎬 実在B級映画 (${movie.year}年)</span>` : ''}
             ${movie.custom ? '<span class="stamp stamp-cyan">自作VHS</span>' : ''}
           </div>
           <h3 id="modal-title" class="result-title">${escapeHtml(movie.title)}</h3>
