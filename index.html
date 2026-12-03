@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLANET VHS — 深夜のB級冒険ビデオ店</title>
+  <meta name="description" content="B級映画を観て、作って、棚に並べる！深夜のドライブインシアター風・冒険映画カタログ＆ポスターメーカー。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23121016'/%3E%3Crect x='6' y='14' width='52' height='36' rx='4' fill='%23ff2a4b' stroke='%23ffd000' stroke-width='3'/%3E%3Ccircle cx='21' cy='32' r='7' fill='%23121016' stroke='%23f4e7c5' stroke-width='2'/%3E%3Ccircle cx='43' cy='32' r='7' fill='%23121016' stroke='%23f4e7c5' stroke-width='2'/%3E%3Crect x='26' y='26' width='12' height='12' fill='%23f4e7c5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&family=Oswald:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="vhs-active">
+  <!-- VHSスキャンライン＆フィルムグレイン -->
+  <div class="vhs-overlay" aria-hidden="true"></div>
+
+  <!-- ヘッダーナビ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-logo">
+        <span class="brand-badge">24H OPEN</span>
+        <span class="brand-title">PLANET VHS</span>
+      </a>
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a href="#roulette">危険な1本診断</a>
+        <a href="#maker">映画メーカー</a>
+        <a href="#catalog">VHS棚</a>
+      </nav>
+      <div class="header-controls">
+        <button id="toggle-vhs" class="ctrl-btn active" type="button" title="VHSノイズ演出の切り替え">
+          📺 VHS: <span id="vhs-status">ON</span>
+        </button>
+        <button id="toggle-sound" class="ctrl-btn" type="button" title="レトロ効果音の切り替え">
+          🔊 効果音: <span id="sound-status">OFF</span>
+        </button>
+      </div>
+    </div>
+    <!-- 電光掲示板ティッカー -->
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <span>★ NOW SHOWING: 深夜2時の秘密ドライブイン開演中 ★</span>
+        <span>⚠ 注意: 予算の都合により爆発シーンは想像力で補ってください ★</span>
+        <span>🔥 新着入荷: 『アマゾン奥地のメカ・ザリガニ』 絶賛レンタル中 ★</span>
+        <span>🎬 あなたも今日からB級映画監督！ポスターメーカー稼働中 ★</span>
+        <span>★ NOW SHOWING: 深夜2時の秘密ドライブイン開演中 ★</span>
+        <span>⚠ 注意: 予算の都合により爆発シーンは想像力で補ってください ★</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ヒーローセクション -->
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-stamp-row">
+          <span class="stamp stamp-red">全米がちょっと震えた！</span>
+          <span class="stamp stamp-yellow">R-指定なし（自己責任）</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-sub-en">MIDNIGHT ADVENTURE DRIVE-IN</span>
+          <span class="hero-main-jp">秘密基地の<br />B級冒険ビデオ店</span>
+        </h1>
+        <p class="hero-lead">
+          ジャングルの秘宝、宇宙の巨大ザメ、地底帝国の謎メカ——。<br />
+          愛すべき「ツッコミどころ満載の冒険」を探して、観て、自分ででっちあげよう！
+        </p>
+        <div class="hero-actions">
+          <a href="#roulette" class="btn btn-primary btn-lg">
+            🎰 今夜の「危険な1本」を引く
+          </a>
+          <a href="#maker" class="btn btn-accent btn-lg">
+            🎬 B級映画をでっちあげる
+          </a>
+        </div>
+      </div>
+
+      <!-- ヒーロー右側の装飾ポスタースタック -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="floating-ticket ticket-1">
+          <span class="ticket-head">ADMIT ONE</span>
+          <span class="ticket-body">MIDNIGHT<br />B-MOVIE</span>
+          <span class="ticket-num">NO. 198X</span>
+        </div>
+        <div class="floating-tape">
+          <div class="tape-label">
+            <span class="tape-title">SUPER ADVENTURE X</span>
+            <span class="tape-sub">DO NOT REWIND</span>
+          </div>
+          <div class="tape-reels">
+            <div class="reel"></div>
+            <div class="reel-window"></div>
+            <div class="reel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション1: 冒険ルーレット（1の要素） -->
+    <section id="roulette" class="section section-roulette">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">MISSION 01 // TONIGHT'S PICK</span>
+          <h2 class="section-title">今夜の「危険な1本」冒険ルーレット</h2>
+          <p class="section-desc">
+            舞台と気分を選んでレバーを引け！店主が棚の奥からとっておきの迷作（またはあなたの自作映画）を引っ張り出します。
+          </p>
+        </div>
+
+        <div class="roulette-panel">
+          <div class="roulette-controls">
+            <div class="control-group">
+              <label for="pick-stage">🗺️ どこへ冒険する？</label>
+              <select id="pick-stage">
+                <option value="all">おまかせ（闇鍋）</option>
+                <option value="jungle">ジャングル・秘境</option>
+                <option value="space">宇宙・銀河の果て</option>
+                <option value="ocean">深海・海底基地</option>
+                <option value="underground">地底・古代遺跡</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="pick-mood">💥 今の気分は？</label>
+              <select id="pick-mood">
+                <option value="all">なんでも来い！</option>
+                <option value="explosion">とにかく大爆発</option>
+                <option value="monster">謎の巨大生物</option>
+                <option value="nonsense">設定が意味不明</option>
+              </select>
+            </div>
+            <button id="spin-btn" class="btn btn-danger btn-spin" type="button">
+              ⚡ 運命の1本を引く！
+            </button>
+          </div>
+
+          <div class="roulette-stage" id="roulette-stage">
+            <div class="roulette-placeholder" id="roulette-placeholder">
+              <div class="radar-circle"></div>
+              <p>条件を選んで「運命の1本を引く！」を押してください</p>
+            </div>
+            <div class="roulette-result hidden" id="roulette-result">
+              <!-- JSで動的に描画 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション2: ポスターメーカー（3の要素） -->
+    <section id="maker" class="section section-maker">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">MISSION 02 // B-MOVIE STUDIO</span>
+          <h2 class="section-title">B級冒険映画ポスターメーカー</h2>
+          <p class="section-desc">
+            パーツを組み合わせるだけで、大げさな邦題とレトロなポスターが完成！気に入ったら下の「VHS棚」に入荷できます。
+          </p>
+        </div>
+
+        <div class="maker-grid">
+          <!-- 左側: コントロールフォーム -->
+          <div class="maker-form-card">
+            <div class="maker-form-top">
+              <h3>🎬 脚本をでっちあげる</h3>
+              <button id="random-maker-btn" class="btn btn-sm btn-yellow" type="button">
+                🎲 ランダム生成
+              </button>
+            </div>
+
+            <div class="form-row">
+              <label for="maker-stage">1. 冒険の舞台</label>
+              <select id="maker-stage">
+                <option value="jungle">アマゾン奥地の魔境</option>
+                <option value="space">月面裏側の秘密基地</option>
+                <option value="ocean">マリアナ海溝の海底火山</option>
+                <option value="underground">地下1000mの古代帝国</option>
+                <option value="desert">呪われた砂漠のハイウェイ</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="maker-threat">2. 立ちはだかる脅威</label>
+              <select id="maker-threat">
+                <option value="shark">空飛ぶ人食いサメ</option>
+                <option value="crab">巨大メカ・ザリガニ</option>
+                <option value="robot">暴走した掃除ロボ軍団</option>
+                <option value="slime">陽気な宇宙スライム</option>
+                <option value="dino">レーザーを撃つ恐竜</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="maker-hero">3. 頼りになる(?)主人公</label>
+              <select id="maker-hero">
+                <option value="chef">元伝説のコック長</option>
+                <option value="professor">借金まみれの考古学者</option>
+                <option value="trucker">寝不足のトラック野郎</option>
+                <option value="dog">サングラスをかけた迷子の犬</option>
+                <option value="ninja">タイムスリップした忍者</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="maker-twist">4. お決まりの煽り文句</label>
+              <select id="maker-twist">
+                <option value="budget">制作費450ドルの奇跡！</option>
+                <option value="shock">全米が2秒だけ沈黙した！</option>
+                <option value="boom">脚本はないが爆発はある！</option>
+                <option value="logic">物理法則は今日お休みです。</option>
+                <option value="sequel">誰も頼んでいない続編決定！</option>
+              </select>
+            </div>
+
+            <div class="form-row-split">
+              <div class="form-row">
+                <label for="maker-custom-title">5. タイトル上書き（任意）</label>
+                <input id="maker-custom-title" type="text" maxlength="32" placeholder="空欄なら自動生成" />
+              </div>
+              <div class="form-row">
+                <label for="maker-director">6. 監督名</label>
+                <input id="maker-director" type="text" maxlength="20" value="アラン・スミシー" />
+              </div>
+            </div>
+
+            <div class="maker-submit-area">
+              <button id="stock-shelf-btn" class="btn btn-primary btn-lg btn-full" type="button">
+                📼 この店のVHS棚に入荷する！
+              </button>
+              <p id="stock-feedback" class="stock-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- 右側: リアルタイムポスタープレビュー -->
+          <div class="maker-preview-wrap">
+            <div class="poster-frame" id="poster-preview">
+              <!-- JSがSVGアート＋ポスター文字をリアルタイム生成 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション3: 深夜のVHSカタログ棚（1の要素＋3の受け皿） -->
+    <section id="catalog" class="section section-catalog">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">MISSION 03 // SECRET ARCHIVE</span>
+          <h2 class="section-title">深夜のVHSカタログ棚</h2>
+          <p class="section-desc">
+            店主厳選のカルト冒険作と、あなたがメーカーで入荷したオリジナル作品が並ぶ秘密の棚。クリックで詳細＆批評をチェック！
+          </p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="ジャンル絞り込み">
+            <button class="filter-tab active" data-filter="all" type="button">すべて (<span id="count-all">0</span>)</button>
+            <button class="filter-tab" data-filter="jungle" type="button">🌴 秘境・ジャングル</button>
+            <button class="filter-tab" data-filter="space" type="button">🚀 宇宙パニック</button>
+            <button class="filter-tab" data-filter="ocean" type="button">🌊 深海・地底</button>
+            <button class="filter-tab" data-filter="custom" type="button">🎬 自作VHS (<span id="count-custom">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="vhs-grid" id="vhs-grid">
+          <!-- JSでカードを生成 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>PLANET VHS</strong> — 深夜のB級冒険ビデオ店
+      </div>
+      <p class="footer-note">
+        ※本サイトに登場する映画・興行収入・批評家コメントはすべて架空のB級ジョークです。延滞料金はかかりません。
+      </p>
+    </div>
+  </footer>
+
+  <!-- 詳細モーダル -->
+  <div id="movie-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button id="modal-close" class="modal-close" type="button" aria-label="閉じる">✕</button>
+      <div id="modal-body" class="modal-body">
+        <!-- JSで中身を生成 -->
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
